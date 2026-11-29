@@ -15,6 +15,23 @@ export interface KholleWeek {
 // Add a new week at the top of this list.
 export const kholleWeeks: KholleWeek[] = [
   {
+    id: "2026-11-30",
+    start: "2026-11-30",
+    label: "Semaine du 30/11/2026",
+    docId: "1xydSDV3pgIMpeTIgiNtTOKnnItjCmww-",
+    scope: [
+      { chapter: 9, text: "Le chapitre 9 : Suites numériques, en entier" },
+      { chapter: 10, text: "Le chapitre 10 : Limites et continuité, jusqu’au paragraphe III.C inclus" },
+    ],
+    incontournables: [
+      { chapter: 9, text: "Suites réelles récurrentes linéaires doubles" },
+      { chapter: 9, text: "Théorème du point fixe (énoncé seulement)" },
+      { chapter: 10, text: "Définition d’une limite de fonction, finie ou infinie, en un point $x_0 \\in \\overline{\\mathbb{R}}$." },
+      { chapter: 10, text: "Définition d’une fonction continue en un point $x_0$." },
+      { chapter: 10, text: "Définition d’un prolongement par continuité en un point $x_0$." },
+    ],
+  },
+  {
     id: "2026-11-23",
     start: "2026-11-23",
     label: "Semaine du 23/11/2026",

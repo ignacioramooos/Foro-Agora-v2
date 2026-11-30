@@ -8,6 +8,21 @@
     <meta name="author" content="Foro Agora" />
     <meta name="keywords" content="educación financiera jóvenes Uruguay, invertir en acciones Uruguay, curso gratis inversiones" />
     <link rel="canonical" href="https://foroagora.org/" />
+    <script>
+      (function () {
+        var h = location.hostname.toLowerCase();
+        if (h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com")) {
+          var m = document.createElement("meta");
+          m.name = "robots";
+          m.content = "noindex, nofollow";
+          document.head.appendChild(m);
+        } else if (h === "classroom.foroagora.org" || h === "classrooms.foroagora.org") {
+          var p = location.pathname === "/" ? "/" : location.pathname.replace(/\/$/, "");
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) canon.setAttribute("href", "https://classroom.foroagora.org" + p);
+        }
+      })();
+    </script>
 
     <!-- Favicon & PWA -->
     <link rel="icon" type="image/png" href="/favicon.png">

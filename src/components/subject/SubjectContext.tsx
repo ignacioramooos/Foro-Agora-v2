@@ -5,6 +5,7 @@ import { getSubjectIndex } from "@/content/subjects/registry";
 import { localizeSubject } from "@/content/subjects/localize";
 import { readClassroomLocale, saveClassroomLocale } from "@/content/subjects/locale";
 import type { SubjectConfig } from "@/content/subjects/types";
+import { getClassroomBasePath } from "@/lib/classroomHost";
 import { useLocalMap } from "@/hooks/useLocalMap";
 import { useMathFlags } from "@/hooks/useMathFlags";
 import { useMathGoal } from "@/hooks/useMathGoal";
@@ -46,7 +47,7 @@ export const SubjectProvider = ({
 }) => {
   const storagePrefix = baseSubject.storagePrefix ?? `fa_subject_${baseSubject.slug}`;
   const isMathSynced = baseSubject.slug === "maths" && storagePrefix === "fa_math";
-  const basePath = `/classroom/${baseSubject.slug}`;
+  const basePath = getClassroomBasePath(baseSubject.slug);
 
   // Language: locked classrooms (e.g. Maths) always use their own language;
   // others use the saved choice, else the visitor's browser language.

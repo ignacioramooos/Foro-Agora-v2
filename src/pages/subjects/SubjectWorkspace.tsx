@@ -10,6 +10,7 @@ import { SubjectProvider } from "@/components/subject/SubjectContext";
 import SubjectLayout from "@/components/subject/SubjectLayout";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { getClassroomBasePath, getClassroomHubPath } from "@/lib/classroomHost";
 import SubjectPracticePage from "./SubjectPracticePage";
 import SubjectChapterPage from "./SubjectChapterPage";
 import SubjectIndexPage from "./SubjectIndexPage";
@@ -65,7 +66,7 @@ const SubjectWorkspace = () => {
         <h1 className="mt-2 font-heading text-2xl font-bold text-foreground">{w.notFoundTitle}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{w.notFoundBody}</p>
         <Button asChild className="mt-6">
-          <Link to="/classroom"><ArrowLeft className="h-4 w-4" /> {getSubjectStrings(locale).nav.allClasses}</Link>
+          <Link to={getClassroomHubPath()}><ArrowLeft className="h-4 w-4" /> {getSubjectStrings(locale).nav.allClasses}</Link>
         </Button>
       </div>
     );
@@ -100,7 +101,7 @@ const SubjectWorkspace = () => {
             </Button>
           )}
           <Button asChild variant="ghost">
-            <Link to="/classroom"><ArrowLeft className="h-4 w-4" /> {w.backToClasses}</Link>
+            <Link to={getClassroomHubPath()}><ArrowLeft className="h-4 w-4" /> {w.backToClasses}</Link>
           </Button>
         </div>
       </div>
@@ -134,7 +135,7 @@ const SubjectWorkspace = () => {
           <Route path="exo/:uid" element={<SubjectExercisePage />} />
           {subject.features.kholles && <Route path="kholles" element={<SubjectKhollesPage />} />}
           {subject.features.kholleSimulator && <Route path="simulateur" element={<SubjectKholleSimPage />} />}
-          <Route path="*" element={<Navigate to={`/classroom/${subject.slug}`} replace />} />
+          <Route path="*" element={<Navigate to={getClassroomBasePath(subject.slug)} replace />} />
         </Routes>
       </SubjectLayout>
     </SubjectProvider>

@@ -9,6 +9,7 @@ import { LOCALE_LABELS, type SubjectLocale } from "@/content/subjects/i18n";
 import SubjectSearchDialog from "./SubjectSearchDialog";
 import SubjectSettings from "./SubjectSettings";
 import { useSubject } from "./SubjectContext";
+import { getClassroomHubPath } from "@/lib/classroomHost";
 
 const LOCALES: SubjectLocale[] = ["fr", "en", "es", "pt"];
 
@@ -39,7 +40,7 @@ const SubjectHeader = () => {
             <span>Foro Agora</span>
           </Link>
           <Link
-            to="/classroom"
+            to={getClassroomHubPath()}
             className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
             title={t.nav.allClasses}
           >

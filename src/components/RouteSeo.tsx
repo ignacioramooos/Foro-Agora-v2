@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { getClassroomSummary } from "@/content/subjects/registry";
+import { getCanonicalOrigin, isClassroomHost, shouldNoindexHost } from "@/lib/classroomHost";
 
-const SITE_URL = "https://foroagora.org";
 const DEFAULT_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/G8LfEylXs5aTCnVZ1X2TMXDM9jt1/social-images/social-1778181859927-ChatGPT_Image_2_may_2026,_04_29_02_a.m..webp";
 
@@ -113,14 +114,23 @@ const RouteSeo = () => {
 
   useEffect(() => {
     const pathname = location.pathname === "/" ? "/" : location.pathname.replace(/\/$/, "");
-    const meta = routeMeta[pathname] ?? defaultMeta;
-    const canonicalUrl = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
+    const classroomHost = isClassroomHost();
+    const slug = pathname === "/" ? "" : pathname.slice(1).split("/")[0];
+    const classroomSummary = classroomHost && slug ? getClassroomSummary(slug) : undefined;
+    const meta = classroomHost
+      ? pathname === "/"
+        ? routeMeta["/classroom"]
+        : classroomSummary
+          ? { title: `${classroomSummary.name} — Classroom — Foro Agora`, description: classroomSummary.description }
+          : routeMeta["/classroom"]
+      : routeMeta[pathname] ?? defaultMeta;
+    const canonicalUrl = `${getCanonicalOrigin()}${pathname === "/" ? "/" : pathname}`;
     const image = meta.image ?? DEFAULT_IMAGE;
 
     document.title = pathname.startsWith("/maths") ? "Maths - Foro Agora" : meta.title;
 
     const robots = getHeadElement('meta[name="robots"]', () => createMeta("name", "robots"));
-    if (pathname.startsWith("/maths")) robots.setAttribute("content", "noindex, nofollow");
+    if (shouldNoindexHost() || pathname.startsWith("/maths")) robots.setAttribute("content", "noindex, nofollow");
     else robots.setAttribute("content", "index, follow");
 
     setHeadValue('meta[name="description"]', "content", meta.description, () => createMeta("name", "description"));

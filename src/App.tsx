@@ -12,6 +12,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import RouteSeo from "@/components/RouteSeo";
 import StudyLayout from "@/components/math/StudyLayout";
 import { isEventRegistrationPath } from "@/lib/classEvent";
+import { isClassroomHost } from "@/lib/classroomHost";
 
 const Index = lazy(() => import("./pages/Index"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
@@ -87,6 +88,12 @@ const LegacyClassesRedirect = () => {
   return <Navigate to={nextPath} replace />;
 };
 
+const ClassroomSubdomainLegacyRedirect = () => {
+  const location = useLocation();
+  const nextPath = location.pathname.replace(/^\/(?:classroom|classes)(?=\/|$)/, "") || "/";
+  return <Navigate to={nextPath + location.search} replace />;
+};
+
 const PageFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-background">
     <span className="text-muted-foreground text-sm font-heading">Cargando...</span>
@@ -114,6 +121,7 @@ const AppRoutes = () => {
   const location = useLocation();
   const pendingAuthRedirectPath = getPendingAuthRedirectPath();
   const isEventRegistration = isEventRegistrationPath(location.pathname, location.search);
+  const classroomHost = isClassroomHost();
 
   useEffect(() => {
     if (pendingAuthRedirectPath && `${location.pathname}${location.search}` === pendingAuthRedirectPath) {
@@ -180,7 +188,21 @@ const AppRoutes = () => {
     </>
   );
 
-  if (isLoggedIn && user && !user.onboardingCompleted && location.pathname !== "/auth" && !location.pathname.startsWith("/maths") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && !isEventRegistration) {
+  const classroomHostRoutes = (
+    <>
+      <Route path="/" element={<ClassesHubPage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      <Route path="/classroom" element={<Navigate to="/" replace />} />
+      <Route path="/classroom/:slug/*" element={<ClassroomSubdomainLegacyRedirect />} />
+      <Route path="/classes" element={<Navigate to="/" replace />} />
+      <Route path="/classes/:slug/*" element={<ClassroomSubdomainLegacyRedirect />} />
+      <Route path="/:slug/*" element={<SubjectWorkspace />} />
+    </>
+  );
+
+  const activeRoutes = classroomHost ? classroomHostRoutes : publicRoutes;
+
+  if (!classroomHost && isLoggedIn && user && !user.onboardingCompleted && location.pathname !== "/auth" && !location.pathname.startsWith("/maths") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && !isEventRegistration) {
     return <Navigate to="/auth" replace />;
   }
 
@@ -190,16 +212,18 @@ const AppRoutes = () => {
         <RouteSeo />
         <Suspense fallback={<PageFallback />}>
           <Routes>
-            <Route
-              path="/dashboard"
-              element={user?.onboardingCompleted ? <DashboardPage /> : <Navigate to="/auth" replace />}
-            />
-            <Route path="/admin" element={<AdminPage />} />
-            {publicRoutes}
+            {!classroomHost && (
+              <Route
+                path="/dashboard"
+                element={user?.onboardingCompleted ? <DashboardPage /> : <Navigate to="/auth" replace />}
+              />
+            )}
+            {!classroomHost && <Route path="/admin" element={<AdminPage />} />}
+            {activeRoutes}
             <Route path="*" element={<PublicPage><NotFound /></PublicPage>} />
           </Routes>
         </Suspense>
-        {!location.pathname.startsWith("/maths") && !location.pathname.startsWith("/practica") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && <WhatsAppButton />}
+        {!classroomHost && !location.pathname.startsWith("/maths") && !location.pathname.startsWith("/practica") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && <WhatsAppButton />}
       </>
     );
   }
@@ -209,12 +233,12 @@ const AppRoutes = () => {
       <RouteSeo />
       <Suspense fallback={<PageFallback />}>
         <Routes>
-          {publicRoutes}
-          <Route path="/dashboard" element={<Navigate to="/auth" replace />} />
+          {activeRoutes}
+          {!classroomHost && <Route path="/dashboard" element={<Navigate to="/auth" replace />} />}
           <Route path="*" element={<PublicPage><NotFound /></PublicPage>} />
         </Routes>
       </Suspense>
-      {!location.pathname.startsWith("/maths") && !location.pathname.startsWith("/practica") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && <WhatsAppButton />}
+      {!classroomHost && !location.pathname.startsWith("/maths") && !location.pathname.startsWith("/practica") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && <WhatsAppButton />}
     </>
   );
 };

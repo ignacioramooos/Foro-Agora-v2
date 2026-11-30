@@ -23,6 +23,7 @@ import { canAccessClassroom, classrooms } from "@/content/subjects/registry";
 import { getSubjectStrings, LOCALE_LABELS, type SubjectLocale } from "@/content/subjects/i18n";
 import { readClassroomLocale, saveClassroomLocale, SUPPORTED_LOCALES } from "@/content/subjects/locale";
 import { localizeSummary } from "@/content/subjects/localize";
+import { getClassroomBasePath } from "@/lib/classroomHost";
 
 const HUB_COPY: Record<
   SubjectLocale,
@@ -267,7 +268,7 @@ const ClassesHubPage = () => {
                     {c.institution && <span> · {c.institution}</span>}
                   </div>
                   <Button asChild size="sm">
-                    <Link to={`/classroom/${c.slug}`}>{copy.openClass} <ArrowRight className="h-4 w-4" /></Link>
+                    <Link to={getClassroomBasePath(c.slug)}>{copy.openClass} <ArrowRight className="h-4 w-4" /></Link>
                   </Button>
                 </div>
               </article>
@@ -295,7 +296,7 @@ const ClassesHubPage = () => {
                   </a>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/classroom/modele">{copy.tryTemplate}</Link>
+                  <Link to={getClassroomBasePath("modele")}>{copy.tryTemplate}</Link>
                 </Button>
               </div>
             </div>

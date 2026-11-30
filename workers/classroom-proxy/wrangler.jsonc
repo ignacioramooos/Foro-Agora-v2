@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "foroagora-classroom-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "classroom.foroagora.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "classrooms.foroagora.org",
+      "custom_domain": true
+    }
+  ]
+}

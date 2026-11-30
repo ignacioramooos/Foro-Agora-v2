@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import RouteSeo from "@/components/RouteSeo";
 import StudyLayout from "@/components/math/StudyLayout";
-import { isEventRegistrationPath } from "@/lib/classEvent";
+import { clearPendingAuthReturnTo, peekPendingAuthReturnTo } from "@/lib/authRedirect";
 import { isClassroomHost } from "@/lib/classroomHost";
 
 const Index = lazy(() => import("./pages/Index"));
@@ -120,8 +120,9 @@ const AppRoutes = () => {
   const { isLoggedIn, loading, user } = useAuth();
   const location = useLocation();
   const pendingAuthRedirectPath = getPendingAuthRedirectPath();
-  const isEventRegistration = isEventRegistrationPath(location.pathname, location.search);
   const classroomHost = isClassroomHost();
+  const pendingReturnFromLanding =
+    isLoggedIn && user && location.pathname === "/" ? peekPendingAuthReturnTo() : null;
 
   useEffect(() => {
     if (pendingAuthRedirectPath && `${location.pathname}${location.search}` === pendingAuthRedirectPath) {
@@ -129,8 +130,18 @@ const AppRoutes = () => {
     }
   }, [pendingAuthRedirectPath, location.pathname, location.search]);
 
+  useEffect(() => {
+    if (pendingReturnFromLanding && pendingReturnFromLanding !== "/") {
+      clearPendingAuthReturnTo();
+    }
+  }, [pendingReturnFromLanding]);
+
   if (pendingAuthRedirectPath && `${location.pathname}${location.search}` !== pendingAuthRedirectPath) {
     return <Navigate to={pendingAuthRedirectPath} replace />;
+  }
+
+  if (pendingReturnFromLanding && pendingReturnFromLanding !== "/") {
+    return <Navigate to={pendingReturnFromLanding} replace />;
   }
 
   if (loading || (isLoggedIn && !user)) {
@@ -202,22 +213,13 @@ const AppRoutes = () => {
 
   const activeRoutes = classroomHost ? classroomHostRoutes : publicRoutes;
 
-  if (!classroomHost && isLoggedIn && user && !user.onboardingCompleted && location.pathname !== "/auth" && !location.pathname.startsWith("/maths") && !location.pathname.startsWith("/classes") && !location.pathname.startsWith("/classroom") && !isEventRegistration) {
-    return <Navigate to="/auth" replace />;
-  }
-
   if (isLoggedIn) {
     return (
       <>
         <RouteSeo />
         <Suspense fallback={<PageFallback />}>
           <Routes>
-            {!classroomHost && (
-              <Route
-                path="/dashboard"
-                element={user?.onboardingCompleted ? <DashboardPage /> : <Navigate to="/auth" replace />}
-              />
-            )}
+            {!classroomHost && <Route path="/dashboard" element={<DashboardPage />} />}
             {!classroomHost && <Route path="/admin" element={<AdminPage />} />}
             {activeRoutes}
             <Route path="*" element={<PublicPage><NotFound /></PublicPage>} />

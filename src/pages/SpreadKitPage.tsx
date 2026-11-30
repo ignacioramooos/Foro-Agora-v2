@@ -6,6 +6,7 @@ import SectionFade from "@/components/SectionFade";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { buildReferralUrl, generateReferralCode } from "@/lib/referral";
+import { buildAuthPath } from "@/lib/authRedirect";
 import { toast } from "@/hooks/use-toast";
 
 const GOAL = 5;
@@ -223,7 +224,7 @@ const SpreadKitPage = () => {
                 Iniciá sesión para obtener tu link personal de invitación y seguir tu progreso.
               </p>
               <Button asChild variant="cta" size="cta" className="mt-4">
-                <Link to="/auth">Iniciar sesión</Link>
+                <Link to={buildAuthPath({ returnTo: "/difundir" })}>Iniciar sesión</Link>
               </Button>
             </div>
           ) : refLoading ? (

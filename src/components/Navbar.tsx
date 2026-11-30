@@ -4,6 +4,7 @@ import { Menu, X, LogIn, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { buildAuthPath } from "@/lib/authRedirect";
 import logoMark from "@/assets/stone-trail-logo.png";
 
 const navLinks = [
@@ -24,6 +25,12 @@ const Navbar = () => {
   const location = useLocation();
   const { isLoggedIn, user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const authReturnTo =
+    location.pathname !== "/" && location.pathname !== "/auth"
+      ? `${location.pathname}${location.search}`
+      : undefined;
+  const loginHref = buildAuthPath({ returnTo: authReturnTo });
+  const signupHref = buildAuthPath({ mode: "signup", returnTo: authReturnTo });
 
   useEffect(() => {
     const onScroll = () => {
@@ -95,10 +102,10 @@ const Navbar = () => {
             ) : (
               <>
                 <Button asChild variant="ghost" size="sm" className="text-foreground/60 gap-1.5">
-                  <Link to="/auth"><LogIn size={14} /> Iniciar sesión</Link>
+                  <Link to={loginHref}><LogIn size={14} /> Iniciar sesión</Link>
                 </Button>
                 <Button asChild variant="cta" size="sm">
-                  <Link to="/auth?mode=signup">Quiero participar</Link>
+                  <Link to={signupHref}>Quiero participar</Link>
                 </Button>
               </>
             )}
@@ -146,10 +153,10 @@ const Navbar = () => {
             ) : (
               <>
                 <Button asChild variant="cta-outline" size="cta" className="w-full">
-                  <Link to="/auth">Iniciar sesión</Link>
+                  <Link to={loginHref}>Iniciar sesión</Link>
                 </Button>
                 <Button asChild variant="cta" size="cta" className="w-full">
-                  <Link to="/auth?mode=signup">Inscribite</Link>
+                  <Link to={signupHref}>Inscribite</Link>
                 </Button>
               </>
             )}

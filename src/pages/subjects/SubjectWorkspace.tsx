@@ -10,6 +10,7 @@ import { SubjectProvider } from "@/components/subject/SubjectContext";
 import SubjectLayout from "@/components/subject/SubjectLayout";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { buildAuthPath } from "@/lib/authRedirect";
 import { getClassroomBasePath, getClassroomHubPath } from "@/lib/classroomHost";
 import SubjectPracticePage from "./SubjectPracticePage";
 import SubjectChapterPage from "./SubjectChapterPage";
@@ -73,7 +74,7 @@ const SubjectWorkspace = () => {
   }
 
   if (!hasAccess) {
-    const authTarget = `/auth?authRedirect=${encodeURIComponent(location.pathname + location.search)}`;
+    const authTarget = buildAuthPath({ returnTo: `${location.pathname}${location.search}` });
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-foreground">

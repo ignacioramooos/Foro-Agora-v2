@@ -8,6 +8,7 @@ import { CheckCircle2, MapPin, Calendar, Gift, Users, Loader2, Save, Download, E
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/hooks/useProfile";
 import { supabase } from "@/integrations/supabase/client";
+import { buildAuthPath } from "@/lib/authRedirect";
 import { curriculumClassCount } from "@/lib/curriculum";
 import { toast } from "sonner";
 import {
@@ -507,7 +508,7 @@ const RegisterPage = () => {
               Sí, quiero registrarme
             </Button>
             <Button asChild variant="secondary">
-              <Link to="/auth">Ver clases grabadas →</Link>
+              <Link to={buildAuthPath({ returnTo: "/dashboard" })}>Ver clases grabadas →</Link>
             </Button>
           </div>
         </DialogContent>

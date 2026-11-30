@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, ReactNode 
 import { supabase } from "@/integrations/supabase/client";
 import { useProfile } from "@/hooks/useProfile";
 import { signupWithPassword } from "@/lib/passwordSignup";
+import { clearPendingAuthReturnTo } from "@/lib/authRedirect";
 import { claimReferralIfPending } from "@/lib/referral";
 import type { User as SupabaseUser, Session } from "@supabase/supabase-js";
 
@@ -156,6 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = async () => {
+    clearPendingAuthReturnTo();
     await supabase.auth.signOut();
   };
 

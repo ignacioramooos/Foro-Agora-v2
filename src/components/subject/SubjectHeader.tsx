@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Globe, LayoutGrid, Moon, Sun, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -15,6 +15,7 @@ const LOCALES: SubjectLocale[] = ["fr", "en", "es", "pt"];
 
 const SubjectHeader = () => {
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
   const { subject, basePath, locale, canChangeLocale, setLocale, t } = useSubject();
   const [isOffline, setIsOffline] = useState(() =>
     typeof navigator !== "undefined" ? !navigator.onLine : false,
@@ -77,7 +78,7 @@ const SubjectHeader = () => {
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? t.theme.toLight : t.theme.toDark}>
             {theme === "dark" ? <Sun /> : <Moon />}
           </Button>
-          <StudyAuth strings={t} redirectPath={basePath} />
+          <StudyAuth strings={t} redirectPath={`${location.pathname}${location.search}`} />
         </div>
       </div>
     </header>

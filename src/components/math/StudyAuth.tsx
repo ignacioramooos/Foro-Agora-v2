@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
-import { getAuthRedirectUrl } from "@/lib/authRedirect";
+import { clearPendingAuthReturnTo, getAuthRedirectUrl, rememberPendingAuthReturnTo } from "@/lib/authRedirect";
 import MathsProfileDialog from "./MathsProfileDialog";
 import { signupWithPassword } from "@/lib/passwordSignup";
 import { getSubjectStrings, type SubjectStrings } from "@/content/subjects/i18n";
@@ -48,11 +48,15 @@ const StudyAuth = ({ strings = getSubjectStrings("fr"), redirectPath = "/maths" 
 
   const google = async () => {
     setError("");
+    rememberPendingAuthReturnTo(redirectPath);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: getAuthRedirectUrl(redirectPath) },
     });
-    if (error) setError(a.googleError);
+    if (error) {
+      clearPendingAuthReturnTo();
+      setError(a.googleError);
+    }
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -60,16 +64,26 @@ const StudyAuth = ({ strings = getSubjectStrings("fr"), redirectPath = "/maths" 
     setError(""); setInfo(""); setBusy(true);
     if (mode === "login") {
       const { error } = await login(email.trim(), password);
-      if (error) setError(translate(error, a)); else setOpen(false);
+      if (error) setError(translate(error, a));
+      else {
+        clearPendingAuthReturnTo();
+        setOpen(false);
+      }
     } else {
+      rememberPendingAuthReturnTo(redirectPath);
       const { error, confirmationRequired } = await signupWithPassword({
         email, password,
-        metadata: { display_name: name.trim() || email.split("@")[0], signup_source: "maths" },
+        metadata: { display_name: name.trim() || email.split("@")[0], signup_source: "maths", accepted_terms: true },
         emailRedirectTo: getAuthRedirectUrl(redirectPath),
       });
-      if (error) setError(translate(error, a));
-      else if (confirmationRequired) setInfo(a.created);
-      else setOpen(false);
+      if (error) {
+        clearPendingAuthReturnTo();
+        setError(translate(error, a));
+      } else if (confirmationRequired) setInfo(a.created);
+      else {
+        clearPendingAuthReturnTo();
+        setOpen(false);
+      }
     }
     setBusy(false);
   };

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -10,6 +10,7 @@ import McpConnectDialog from "./McpConnectDialog";
 
 const StudyHeader = () => {
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
 
   return (
     <header className="border-b border-border bg-background">
@@ -25,7 +26,7 @@ const StudyHeader = () => {
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? "Passer au mode clair" : "Passer au mode sombre"}>
             {theme === "dark" ? <Sun /> : <Moon />}
           </Button>
-          <StudyAuth />
+          <StudyAuth redirectPath={`${location.pathname}${location.search}`} />
         </div>
       </div>
     </header>

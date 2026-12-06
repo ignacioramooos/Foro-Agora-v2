@@ -1,4 +1,5 @@
 import type { SubjectLocale } from "./i18n";
+export type { SubjectLocale } from "./i18n";
 
 export const SUPPORTED_LOCALES: SubjectLocale[] = ["fr", "en", "es", "pt"];
 

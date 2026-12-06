@@ -9,6 +9,7 @@ import c7 from "../../src/content/math/chapters/chapitre-7.js";
 import c8 from "../../src/content/math/chapters/chapitre-8.js";
 import c9 from "../../src/content/math/chapters/chapitre-9.js";
 import c10 from "../../src/content/math/chapters/chapitre-10.js";
+import c11 from "../../src/content/math/chapters/chapitre-11.js";
 import { devoirs, type Devoir } from "../../src/content/math/dm.js";
 import { bonusSheets, bonusAnswers, type BonusSheet } from "../../src/content/math/bonus.js";
 import { kholleWeeks, KHOLLE_NOTE, type KholleWeek } from "../../src/content/math/kholles.js";
@@ -39,7 +40,7 @@ export type { MathChapter, MathExercise, Devoir, KholleWeek, DriveDoc, BonusShee
 import { courseExamplesByChapter } from "./examples.js";
 import { courseOrder } from "../../src/content/math/course-order.js";
 
-export const chapters: MathChapter[] = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10].map((c) => ({
+export const chapters: MathChapter[] = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11].map((c) => ({
   ...c,
   exercises: (() => {
     const list = [...(courseExamplesByChapter[c.number] ?? []), ...c.exercises];
@@ -562,6 +563,50 @@ export const FROZEN_REGISTRY: Record<string, number> = {
   "ch10-exemple-27": 491,
   "dm4-e1": 492,
   "dm4-e2": 493,
+  "ch11-cours-ex1": 494,
+  "ch11-cours-ex2": 495,
+  "ch11-cours-ex3": 496,
+  "ch11-cours-ex4": 497,
+  "ch11-cours-ex5": 498,
+  "ch11-cours-ex6": 499,
+  "ch11-cours-ex7": 500,
+  "ch11-cours-ex8": 501,
+  "ch11-cours-ex9": 502,
+  "ch11-cours-ex10": 503,
+  "ch11-cours-ex11": 504,
+  "ch11-cours-ex12": 505,
+  "ch11-cours-ex13": 506,
+  "ch11-ex1": 507,
+  "ch11-ex2": 508,
+  "ch11-ex3": 509,
+  "ch11-ex4": 510,
+  "ch11-ex5": 511,
+  "ch11-ex6": 512,
+  "ch11-ex7": 513,
+  "ch11-ex8": 514,
+  "ch11-ex9": 515,
+  "ch11-ex10": 516,
+  "ch11-ex11": 517,
+  "ch11-ex12": 518,
+  "ch11-ex13": 519,
+  "ch11-exemple-1": 520,
+  "ch11-exemple-2": 521,
+  "ch11-exemple-3": 522,
+  "ch11-exemple-4": 523,
+  "ch11-exemple-5": 524,
+  "ch11-exemple-6": 525,
+  "ch11-exemple-7": 526,
+  "ch11-exemple-8": 527,
+  "ch11-exemple-9": 528,
+  "ch11-exemple-10": 529,
+  "ch11-exemple-11": 530,
+  "ch11-exemple-12": 531,
+  "ch11-exemple-13": 532,
+  "ch11-exemple-14": 533,
+  "ch11-exemple-15": 534,
+  "ch11-exemple-16": 535,
+  "ch11-exemple-17": 536,
+  "ch11-exemple-18": 537,
 };
 
 // Build all exercises

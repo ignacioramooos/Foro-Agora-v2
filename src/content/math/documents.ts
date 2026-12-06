@@ -21,6 +21,7 @@ export const coursDocs: Record<number, DriveDoc> = {
   8: { id: "1EHRO5T7o0T42SB_jSQ9ehxt9ItiLZLfQ", title: "Cours — Chapitre 8" },
   9: { id: "110ZNh5T_1CNuIy6Z21W0_MZEOy39ZECI", title: "Cours — Chapitre 9" },
   10: { id: "1oNf96StnyFuWO1wmybSZRi8a5OA3Uxpa", title: "Cours — Chapitre 10" },
+  11: { id: "1EYAMBxO_R2wBsT-wRVl4r-NIm3X6Saw-", title: "Cours — Chapitre 11" },
 };
 
 export const tdDocs: Record<number, DriveDoc> = {
@@ -34,6 +35,7 @@ export const tdDocs: Record<number, DriveDoc> = {
   8: { id: "1X9oqO7tB-j4y-AplMi1AjdhmlXzSFhPo", title: "TD — Chapitre 8" },
   9: { id: "1CZ8JCIIgQtMecN8WRcV7TCzAYE7OGmuD", title: "TD — Chapitre 9" },
   10: { id: "1KPg8zuBHt-fwsHa7bMSQItqQGf6Oo-2D", title: "TD — Chapitre 10" },
+  11: { id: "1SUqJoJ1BgQUWk2gUvGMEBeTZ169o-TPy", title: "TD — Chapitre 11" },
 };
 
 export const resourceDocs: (DriveDoc & { description: string })[] = [

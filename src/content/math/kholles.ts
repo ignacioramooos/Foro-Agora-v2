@@ -15,6 +15,25 @@ export interface KholleWeek {
 // Add a new week at the top of this list.
 export const kholleWeeks: KholleWeek[] = [
   {
+    id: "2026-12-07",
+    start: "2026-12-07",
+    label: "Semaine du 07/12/2026",
+    docId: "1-P9PbwWLUH4WFjt4hseK3ai2fyb_An2M",
+    scope: [
+      { chapter: 10, text: "Le chapitre 10 : Limites et continuité, en entier" },
+      { chapter: 11, text: "Le chapitre 11 : Dérivabilité, jusqu’au paragraphe VI. inclus" },
+    ],
+    incontournables: [
+      { chapter: 10, text: "Théorème des valeurs intermédiaires" },
+      { chapter: 10, text: "Théorème de la bijection" },
+      { chapter: 10, text: "Théorème des bornes atteintes" },
+      { chapter: 11, text: "Théorème de Rolle (avec démonstration)" },
+      { chapter: 11, text: "Egalité des accroissements finis (avec démonstration)" },
+      { chapter: 11, text: "Inégalité des accroissements finis et corollaire (avec démonstration)" },
+      { chapter: 11, text: "Formule de Leibniz" },
+    ],
+  },
+  {
     id: "2026-11-30",
     start: "2026-11-30",
     label: "Semaine du 30/11/2026",

@@ -46,9 +46,9 @@ const MathKhollesPage = () => {
                 </div>
 
                 {w.preamble && (
-                  <p className="mt-4 rounded-md bg-muted p-3 text-sm font-semibold text-foreground">
+                  <div className="mt-4 rounded-md bg-muted p-3 text-sm font-semibold text-foreground">
                     <MathText text={w.preamble} className="min-w-0 break-words" />
-                  </p>
+                  </div>
                 )}
 
                 <h3 className="mt-5 text-xs font-heading font-semibold uppercase tracking-wider text-muted-foreground">Au programme</h3>

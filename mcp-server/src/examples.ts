@@ -9,6 +9,7 @@ import { chapitre7Exemples } from "../../src/content/math/course-examples/chapit
 import { chapitre8Exemples } from "../../src/content/math/course-examples/chapitre-8.js";
 import { chapitre9Exemples } from "../../src/content/math/course-examples/chapitre-9.js";
 import { chapitre10Exemples } from "../../src/content/math/course-examples/chapitre-10.js";
+import { chapitre11Exemples } from "../../src/content/math/course-examples/chapitre-11.js";
 
 export const courseExamplesByChapter: Record<number, MathExercise[]> = {
   1: chapitre1Exemples,
@@ -21,4 +22,5 @@ export const courseExamplesByChapter: Record<number, MathExercise[]> = {
   8: chapitre8Exemples,
   9: chapitre9Exemples,
   10: chapitre10Exemples,
+  11: chapitre11Exemples,
 };

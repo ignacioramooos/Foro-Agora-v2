@@ -15,6 +15,21 @@ export interface KholleWeek {
 // Add a new week at the top of this list.
 export const kholleWeeks: KholleWeek[] = [
   {
+    id: "2026-12-14",
+    start: "2026-12-14",
+    label: "Semaine du 14/12/2026",
+    docId: "1DYJu2HGD-A7QMmttDYnfexS8EDSe1wfT",
+    scope: [
+      { chapter: 11, text: "Chapitre 11 : Dérivation, en entier" },
+      { chapter: 12, text: "Chapitre 12 : Calculs matriciels, jusqu’au paragraphe V.B inclus" },
+    ],
+    incontournables: [
+      { chapter: 11, text: "Inégalité de Jensen (avec démonstration)" },
+      { chapter: 12, text: "Définition du produit matriciel" },
+      { chapter: 12, text: "Produit de 2 matrices élémentaires (avec démonstration)" },
+    ],
+  },
+  {
     id: "2026-12-07",
     start: "2026-12-07",
     label: "Semaine du 07/12/2026",

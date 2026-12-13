@@ -10,6 +10,7 @@ import c8 from "../../src/content/math/chapters/chapitre-8.js";
 import c9 from "../../src/content/math/chapters/chapitre-9.js";
 import c10 from "../../src/content/math/chapters/chapitre-10.js";
 import c11 from "../../src/content/math/chapters/chapitre-11.js";
+import c12 from "../../src/content/math/chapters/chapitre-12.js";
 import { devoirs, type Devoir } from "../../src/content/math/dm.js";
 import { bonusSheets, bonusAnswers, type BonusSheet } from "../../src/content/math/bonus.js";
 import { kholleWeeks, KHOLLE_NOTE, type KholleWeek } from "../../src/content/math/kholles.js";
@@ -40,7 +41,7 @@ export type { MathChapter, MathExercise, Devoir, KholleWeek, DriveDoc, BonusShee
 import { courseExamplesByChapter } from "./examples.js";
 import { courseOrder } from "../../src/content/math/course-order.js";
 
-export const chapters: MathChapter[] = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11].map((c) => ({
+export const chapters: MathChapter[] = [c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12].map((c) => ({
   ...c,
   exercises: (() => {
     const list = [...(courseExamplesByChapter[c.number] ?? []), ...c.exercises];
@@ -607,6 +608,36 @@ export const FROZEN_REGISTRY: Record<string, number> = {
   "ch11-exemple-16": 535,
   "ch11-exemple-17": 536,
   "ch11-exemple-18": 537,
+  "ch12-cours-ex1": 538,
+  "ch12-cours-ex2": 539,
+  "ch12-cours-ex3": 540,
+  "ch12-cours-ex4": 541,
+  "ch12-cours-ex5": 542,
+  "ch12-cours-ex6": 543,
+  "ch12-ex1": 544,
+  "ch12-ex2": 545,
+  "ch12-ex3": 546,
+  "ch12-ex4": 547,
+  "ch12-ex5": 548,
+  "ch12-ex6": 549,
+  "ch12-ex7": 550,
+  "ch12-ex8": 551,
+  "ch12-ex9": 552,
+  "ch12-ex10": 553,
+  "ch12-ex11": 554,
+  "ch12-ex12": 555,
+  "ch12-ex13": 556,
+  "ch12-exemple-1": 557,
+  "ch12-exemple-2": 558,
+  "ch12-exemple-3": 559,
+  "ch12-exemple-4": 560,
+  "ch12-exemple-5": 561,
+  "ch12-exemple-6": 562,
+  "ch12-exemple-7": 563,
+  "ch12-exemple-8": 564,
+  "ch12-exemple-9": 565,
+  "ch12-exemple-10": 566,
+  "ch12-exemple-11": 567,
 };
 
 // Build all exercises

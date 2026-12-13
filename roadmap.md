@@ -19,3 +19,5 @@
 - [x] Classrooms: auto-detect visitor language (fr/en/es/pt) for /classroom and the sample class, shared choice between directory and class
 - [x] Translate the sample class (modèle) UI and content into en/es/pt
 - [x] Keep the Maths classroom French-only (no language switch) — user request
+- [x] Add the new chapter 12 course, TD and 14 December khôlle from Drive, preserving all statements
+- [x] Refresh Maths/MCP exports and verify the new content

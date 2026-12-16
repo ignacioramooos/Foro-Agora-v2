@@ -260,3 +260,13 @@ El repositorio incluye documentación adicional en archivos dedicados, por ejemp
 - reportes específicos de testing, persistencia, temas y dashboard
 
 Estas piezas amplían detalles históricos y de validación por entregable.
+
+---
+
+## Author
+
+Built and founded by **[Juan Ignacio Ramos](https://juanignacioramos.com)** — aspiring aerospace engineer from Montevideo, Uruguay (CPGE MPSI in France), Advanced Space Academy Scholar, French BAC Mention Très Bien graduate, MUN Secretary General, and builder of aerospace, civic tech, and software projects.
+
+- Website: [juanignacioramos.com](https://juanignacioramos.com)
+- GitHub: [@ignacioramooos](https://github.com/ignacioramooos)
+- LinkedIn: [linkedin.com/in/juanignacioramos1](https://www.linkedin.com/in/juanignacioramos1/)

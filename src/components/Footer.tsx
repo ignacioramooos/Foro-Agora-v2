@@ -69,8 +69,19 @@ const Footer = () => (
       </div>
     </div>
     <div className="border-t border-border">
-      <div className="container py-6 flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
+      <div className="container py-6 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-muted-foreground">
         <span>Proyecto sin fines de lucro · Montevideo, Uruguay · {new Date().getFullYear()}</span>
+        <span>
+          Fundado y desarrollado por{" "}
+          <a
+            href="https://juanignacioramos.com"
+            target="_blank"
+            rel="noopener noreferrer author"
+            className="underline underline-offset-4 hover:text-foreground transition-colors"
+          >
+            Juan Ignacio Ramos
+          </a>
+        </span>
       </div>
     </div>
   </footer>

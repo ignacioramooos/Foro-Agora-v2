@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foro Agora — Educación financiera en Uruguay</title>
     <meta name="description" content="Clases presenciales gratuitas de análisis fundamental para estudiantes en Uruguay. Sin trading. Sin experiencia previa.">
-    <meta name="author" content="Foro Agora" />
-    <meta name="keywords" content="educación financiera jóvenes Uruguay, invertir en acciones Uruguay, curso gratis inversiones" />
+    <meta name="author" content="Juan Ignacio Ramos" />
+    <meta name="creator" content="Juan Ignacio Ramos" />
+    <link rel="author" href="https://juanignacioramos.com" />
+    <meta name="keywords" content="educación financiera jóvenes Uruguay, invertir en acciones Uruguay, curso gratis inversiones, Juan Ignacio Ramos, Foro Agora" />
     <link rel="canonical" href="https://foroagora.org/" />
     <script>
       (function () {
@@ -60,10 +62,25 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Person",
+        "@id": "https://juanignacioramos.com/#person",
+        "name": "Juan Ignacio Ramos",
+        "alternateName": ["Ignacio Ramos", "Juan Ignacio Ramos Gutierrez", "Nacho Ramos"],
+        "url": "https://juanignacioramos.com",
+        "jobTitle": "Aspiring Aerospace Engineer & Software Builder",
+        "description": "Juan Ignacio Ramos is an aspiring aerospace engineer from Montevideo, Uruguay (CPGE MPSI in France), Advanced Space Academy Scholar, French BAC Mention Tres Bien graduate, MUN Secretary General, and founder of Foro Agora.",
+        "sameAs": [
+          "https://www.linkedin.com/in/juanignacioramos1/",
+          "https://github.com/ignacioramooos",
+          "https://instagram.com/ignacio.ramooos"
+        ]
+      },
+      {
         "@type": "Organization",
         "@id": "https://foroagora.org/#organization",
         "name": "Foro Agora",
         "url": "https://foroagora.org/",
+        "founder": { "@id": "https://juanignacioramos.com/#person" },
         "description": "Instituci\u00f3n educativa digital uruguaya enfocada en educaci\u00f3n financiera para j\u00f3venes."
       },
       {
@@ -71,6 +88,7 @@
         "@id": "https://foroagora.org/#website",
         "name": "Foro Agora",
         "url": "https://foroagora.org/",
+        "creator": { "@id": "https://juanignacioramos.com/#person" },
         "publisher": { "@id": "https://foroagora.org/#organization" },
         "inLanguage": "es-UY"
       }
